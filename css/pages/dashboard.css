@@ -1,0 +1,78 @@
+/* ===== DASHBOARD PAGE ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.wallet-card {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.wallet-card::before {
+    content: '💰';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.1;
+    right: -2rem;
+    top: -2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.wallet-card h3 {
+    color: white;
+}
+
+.wallet-balance {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: var(--spacing-md) 0;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.wallet-card p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.problem-list {
+    margin-top: var(--spacing-md);
+}
+
+.problem-list p {
+    padding: var(--spacing-md);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    border-left: 3px solid var(--accent-cyan);
+    transition: var(--transition-normal);
+}
+
+.problem-list p:hover {
+    background: var(--bg-secondary);
+    transform: translateX(5px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .wallet-balance {
+        font-size: 2.5rem;
+    }
+}

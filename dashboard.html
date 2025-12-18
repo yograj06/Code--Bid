@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CODEBID</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo" onclick="window.location.href='index.html'">CODEBID</div>
+            <div class="nav-links" id="navLinks">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="auction.html">Auction</a>
+                <a href="problem.html">Solve</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container">
+        <h1>Team Dashboard</h1>
+        <p class="subtitle" id="teamWelcome">Welcome back!</p>
+
+        <div class="dashboard-grid">
+            <!-- Wallet Card -->
+            <div class="card wallet-card">
+                <h3>💰 Wallet Balance</h3>
+                <div class="wallet-balance" id="walletBalance">1000</div>
+                <p>Coins Available</p>
+            </div>
+
+            <!-- Purchased Problems -->
+            <div class="card">
+                <h3>📚 Purchased Problems</h3>
+                <div class="stat-number" id="purchasedCount">0</div>
+                <p>Problems Owned</p>
+            </div>
+
+            <!-- Current Rank -->
+            <div class="card">
+                <h3>🏆 Current Rank</h3>
+                <div class="stat-number" id="currentRank">—</div>
+                <p>On Leaderboard</p>
+            </div>
+
+            <!-- Score -->
+            <div class="card">
+                <h3>⭐ Total Score</h3>
+                <div class="stat-number" id="totalScore">0</div>
+                <p>Points Earned</p>
+            </div>
+        </div>
+
+        <!-- Purchased Problems List -->
+        <div class="card mt-2">
+            <h3>Your Purchased Problems</h3>
+            <div id="purchasedList" class="problem-list">
+                <p class="text-muted">No problems purchased yet. Go to auction!</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="text-center mt-2">
+            <a href="auction.html" class="btn btn-success">Go to Auction 🔥</a>
+            <a href="problem.html" class="btn btn-primary">Solve Problems</a>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

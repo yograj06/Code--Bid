@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CODEBID</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo" onclick="window.location.href='index.html'">CODEBID</div>
+            <div class="nav-links" id="navLinks">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="auction.html">Auction</a>
+                <a href="admin.html">Admin</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Panel -->
+    <div class="container">
+        <h1>Admin Panel ⚙️</h1>
+        <p class="subtitle">Manage auction and problems</p>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📊 Active Teams</h3>
+                <div class="stat-number" id="adminTeamCount">0</div>
+                <p>Registered</p>
+            </div>
+
+            <div class="card">
+                <h3>📝 Total Problems</h3>
+                <div class="stat-number" id="adminProblemCount">0</div>
+                <p>Available</p>
+            </div>
+
+            <div class="card">
+                <h3>💰 Total Bids</h3>
+                <div class="stat-number" id="adminBidCount">0</div>
+                <p>Coins</p>
+            </div>
+
+            <div class="card">
+                <h3>🔥 Auction Status</h3>
+                <div class="stat-number" id="auctionStatus">Stopped</div>
+                <p>Current State</p>
+            </div>
+        </div>
+
+        <!-- Auction Controls -->
+        <div class="card mt-2">
+            <h3>Auction Control</h3>
+            <div class="button-group">
+                <button class="btn btn-success" onclick="startAuction()">Start Auction</button>
+                <button class="btn btn-danger" onclick="stopAuction()">Stop Auction</button>
+                <button class="btn btn-secondary" onclick="resetAuction()">Reset All Bids</button>
+            </div>
+        </div>
+
+        <!-- Add Problem Form -->
+        <div class="card mt-2">
+            <h3>Add New Problem</h3>
+            <form id="addProblemForm">
+                <div class="input-group">
+                    <label for="adminProbTitle">Problem Title</label>
+                    <input type="text" id="adminProbTitle" placeholder="e.g., Two Sum" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="adminProbDesc">Description</label>
+                    <textarea id="adminProbDesc" placeholder="Problem description..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="adminProbDiff">Difficulty</label>
+                        <select id="adminProbDiff">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="adminProbPoints">Base Points</label>
+                        <input type="number" id="adminProbPoints" placeholder="100" min="50" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Problem</button>
+            </form>
+        </div>
+
+        <!-- Problems List -->
+        <div class="card mt-2">
+            <h3>Manage Problems</h3>
+            <div id="adminProblemsList"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

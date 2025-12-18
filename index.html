@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEBID - Real-Time Coding Auction</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/landing.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="logo" onclick="window.location.href='index.html'">CODEBID</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">CODEBID</h1>
+        <h2 class="hero-subtitle">Bid Smart. Code Faster. Win Big.</h2>
+        
+        <div class="hero-buttons">
+            <a href="register.html" class="btn btn-primary">Get Started</a>
+            <a href="login.html" class="btn btn-secondary">Login</a>
+            <button class="btn btn-secondary" onclick="showEventRules()">Event Rules</button>
+        </div>
+        
+        <div class="stats-grid container">
+            <div class="stat-card">
+                <div class="stat-number" id="activeTeams">0</div>
+                <div class="stat-label">Active Teams</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalProblems">0</div>
+                <div class="stat-label">Problems</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1000</div>
+                <div class="stat-label">Starting Coins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number stat-live">Live</div>
+                <div class="stat-label">Auction Status</div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/storage.js"></script>
+    <script>
+        // Load stats
+        document.addEventListener('DOMContentLoaded', () => {
+            const teams = Storage.get('teams') || [];
+            const problems = Storage.get('problems') || [];
+            
+            document.getElementById('activeTeams').textContent = teams.length;
+            document.getElementById('totalProblems').textContent = problems.length;
+        });
+
+        function showEventRules() {
+            alert('CODEBID Event Rules:\n\n' +
+                '1. Each team starts with 1000 coins\n' +
+                '2. Bid on problems in live auctions\n' +
+                '3. Highest bidder wins the problem\n' +
+                '4. Solve purchased problems to earn points\n' +
+                '5. Top teams on leaderboard win!\n\n' +
+                'Good luck! 🚀');
+        }
+    </script>
+</body>
+</html>

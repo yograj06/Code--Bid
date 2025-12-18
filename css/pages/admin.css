@@ -1,0 +1,73 @@
+/* ===== ADMIN PAGE ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+#adminProblemsList {
+    margin-top: var(--spacing-md);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+#adminProblemsList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#adminProblemsList::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+}
+
+#adminProblemsList::-webkit-scrollbar-thumb {
+    background: var(--accent-blue);
+    border-radius: var(--radius-sm);
+}
+
+.admin-problem-item {
+    background: var(--bg-primary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border-left: 3px solid var(--accent-cyan);
+    transition: var(--transition-normal);
+}
+
+.admin-problem-item:hover {
+    background: var(--bg-secondary);
+    transform: translateX(5px);
+}
+
+.admin-problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.admin-problem-header h4 {
+    margin: 0;
+    color: var(--accent-cyan);
+}
+
+.admin-problem-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

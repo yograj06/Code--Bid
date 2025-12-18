@@ -1,0 +1,80 @@
+/* ===== AUTH PAGES (LOGIN & REGISTER) ===== */
+.auth-container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.auth-card {
+    background: var(--surface);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(122, 162, 247, 0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--accent-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.auth-card form {
+    margin-top: var(--spacing-lg);
+}
+
+.auth-card .input-group input,
+.auth-card .input-group select {
+    background: var(--bg-primary);
+}
+
+.auth-card .input-group input:focus,
+.auth-card .input-group select:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+/* Floating label effect */
+.input-group {
+    position: relative;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: var(--text-dark);
+    transition: var(--transition-normal);
+}
+
+.input-group input:focus::placeholder,
+.input-group textarea:focus::placeholder {
+    opacity: 0.5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .auth-container {
+        padding: var(--spacing-md);
+    }
+}
